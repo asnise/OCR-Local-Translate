@@ -1,0 +1,23 @@
+{
+    "SHORTCUT_CAPTURE": "F2",
+    "SHORTCUT_DEEP_TRANSLATE": "F3",
+    "SHORTCUT_LOCK_OVERLAY": "F8",
+    "WINDOW_GEOMETRY": [
+        1424,
+        458,
+        466,
+        199
+    ],
+    "WINDOW_OPACITY": 100,
+    "DEFAULT_ROI": [
+        678,
+        775,
+        561,
+        101
+    ],
+    "OVERLAY_FONT_SIZE": 14,
+    "FONT_FAMILY": "TH Sarabun New",
+    "ALIGNMENT": "Left",
+    "VERTICAL_ALIGNMENT": "Top",
+    "OCR_PROVIDER": "GPU (CUDA)"
+}
