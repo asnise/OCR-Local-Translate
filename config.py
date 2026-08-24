@@ -48,37 +48,65 @@ class AppConfig:
     # OCR Engine
     OCR_PROVIDER = "CPU" # Options: "CPU", "GPU (DirectML)", "GPU (CUDA)"
     
-    # Global UI Theme (Anti-UI Slop)
+    # Global UI Theme (Uniform Dark Theme - No Hover)
     GLOBAL_STYLE = """
     QWidget {
         background-color: #141414;
         color: #FFFFFF;
-        font-family: 'Consolas', 'Segoe UI', monospace;
+        font-family: 'Segoe UI', 'Consolas', monospace;
     }
     QPushButton {
-        background-color: #262626;
-        border: 1px solid #404040;
-        padding: 5px 15px;
+        background-color: #242424;
+        color: #FFFFFF;
+        border: 1px solid #3E3E3E;
+        padding: 5px 14px;
         font-weight: bold;
-        border-radius: 0px;
+        font-size: 12px;
+        border-radius: 5px;
     }
-    QPushButton:hover {
-        background-color: #333333;
+    QPushButton:pressed {
+        background-color: #1A1A1A;
+    }
+    QComboBox, QSpinBox, QLineEdit, QFontComboBox {
+        background-color: #242424;
+        color: #FFFFFF;
+        border: 1px solid #3E3E3E;
+        padding: 5px 8px;
+        border-radius: 5px;
+    }
+    QComboBox:focus, QLineEdit:focus, QFontComboBox:focus {
         border: 1px solid #FAD02C;
     }
-    QPushButton.accent {
-        background-color: #FAD02C;
-        color: #141414;
-        border: none;
+    QGroupBox {
+        border: 1px solid #333333;
+        border-radius: 6px;
+        margin-top: 12px;
+        padding-top: 12px;
+        font-weight: bold;
+        color: #FAD02C;
     }
-    QPushButton.accent:hover {
-        background-color: #E5B81C;
+    QGroupBox::title {
+        subcontrol-origin: margin;
+        left: 10px;
+        padding: 0 5px;
     }
-    QComboBox, QSpinBox, QLineEdit {
-        background-color: #262626;
-        border: 1px solid #404040;
-        padding: 4px;
-        border-radius: 0px;
+    QSlider::groove:horizontal {
+        border: 1px solid #333333;
+        height: 6px;
+        background: #242424;
+        border-radius: 3px;
+    }
+    QSlider::sub-page:horizontal {
+        background: #FAD02C;
+        border-radius: 3px;
+    }
+    QSlider::handle:horizontal {
+        background: #FFFFFF;
+        border: 1px solid #FAD02C;
+        width: 14px;
+        margin-top: -5px;
+        margin-bottom: -5px;
+        border-radius: 7px;
     }
     """
     

@@ -124,23 +124,22 @@ class MainWindow(QMainWindow):
         
         # --- Minimal Control Bar ---
         self.top_bar = QWidget()
-        # Flat dark background for top bar
-        self.top_bar.setStyleSheet("background-color: rgba(20, 20, 20, 220);")
+        self.top_bar.setObjectName("top_bar")
+        self.top_bar.setStyleSheet("""
+            #top_bar {
+                background-color: rgba(20, 20, 20, 230);
+                border: 1px solid #333333;
+                border-radius: 6px;
+            }
+        """ + config.GLOBAL_STYLE)
         top_layout = QHBoxLayout(self.top_bar)
-        top_layout.setContentsMargins(5, 5, 5, 5)
-        top_layout.setSpacing(5)
-        
-        # We inject the global style so buttons match
-        self.top_bar.setStyleSheet(self.top_bar.styleSheet() + config.GLOBAL_STYLE)
+        top_layout.setContentsMargins(6, 6, 6, 6)
+        top_layout.setSpacing(6)
         
         self.btn_camera = QPushButton("Select Zone")
         self.btn_settings = QPushButton("Settings")
-        
         self.btn_capture = QPushButton(f"Capture ({config.SHORTCUT_CAPTURE})")
-        self.btn_capture.setProperty("class", "accent")
-        
         self.btn_deep_translate = QPushButton(f"Google ({config.SHORTCUT_DEEP_TRANSLATE})")
-        
         self.btn_close = QPushButton("Exit")
         
         self.btn_camera.clicked.connect(self.open_capture_frame)

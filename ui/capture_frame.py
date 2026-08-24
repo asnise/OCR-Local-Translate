@@ -47,23 +47,28 @@ class CaptureFrame(QWidget):
         
         # --- Top Control Bar ---
         self.top_bar = QWidget()
-        self.top_bar.setFixedHeight(35)
-        self.top_bar.setStyleSheet("background-color: rgba(30, 30, 30, 240); border: 1px solid #404040; border-bottom: none;")
+        self.top_bar.setObjectName("top_bar")
+        self.top_bar.setFixedHeight(38)
+        self.top_bar.setStyleSheet("""
+            #top_bar {
+                background-color: rgba(24, 24, 24, 240);
+                border: 1px solid #3E3E3E;
+                border-radius: 6px 6px 0 0;
+            }
+        """ + config.GLOBAL_STYLE)
         top_layout = QHBoxLayout(self.top_bar)
         top_layout.setContentsMargins(10, 0, 10, 0)
-        
-        self.top_bar.setStyleSheet(self.top_bar.styleSheet() + config.GLOBAL_STYLE)
+        top_layout.setSpacing(6)
         
         lbl_info = QLabel("Drag here to move")
-        lbl_info.setStyleSheet("color: #AAAAAA; border: none; background: transparent; font-size: 12px;")
+        lbl_info.setStyleSheet("color: #AAAAAA; border: none; background: transparent; font-size: 12px; font-weight: bold;")
         
         btn_confirm = QPushButton("Confirm")
-        btn_confirm.setProperty("class", "accent")
-        btn_confirm.setFixedHeight(24)
+        btn_confirm.setFixedHeight(26)
         btn_confirm.clicked.connect(self.confirm)
         
         btn_cancel = QPushButton("Cancel")
-        btn_cancel.setFixedHeight(24)
+        btn_cancel.setFixedHeight(26)
         btn_cancel.clicked.connect(self.close)
         
         top_layout.addWidget(lbl_info)

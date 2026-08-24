@@ -1,19 +1,19 @@
 {
     "SHORTCUT_CAPTURE": "F2",
     "SHORTCUT_DEEP_TRANSLATE": "F3",
-    "SHORTCUT_LOCK_OVERLAY": "F8",
+    "SHORTCUT_LOCK_OVERLAY": "F4",
     "WINDOW_GEOMETRY": [
-        1424,
-        458,
-        466,
-        199
+        1183,
+        144,
+        480,
+        205
     ],
     "WINDOW_OPACITY": 100,
     "DEFAULT_ROI": [
-        678,
-        775,
-        561,
-        101
+        681,
+        778,
+        544,
+        89
     ],
     "OVERLAY_FONT_SIZE": 14,
     "FONT_FAMILY": "TH Sarabun New",

@@ -1,16 +1,67 @@
 from PyQt6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QLabel, QComboBox, 
                              QPushButton, QFontComboBox, QLineEdit, QFormLayout, QGroupBox, QSlider)
 from PyQt6.QtCore import Qt, pyqtSignal
+from PyQt6.QtGui import QKeySequence, QKeyEvent
 from config import config
+
+class ShortcutRecorderLineEdit(QLineEdit):
+    def __init__(self, text="", parent=None):
+        super().__init__(text, parent)
+        self.setPlaceholderText("Press any key to record...")
+        self.setContextMenuPolicy(Qt.ContextMenuPolicy.NoContextMenu)
+        
+    def mousePressEvent(self, event):
+        super().mousePressEvent(event)
+        self.selectAll()
+        
+    def keyPressEvent(self, event: QKeyEvent):
+        key = event.key()
+        if key in (Qt.Key.Key_Control.value, Qt.Key.Key_Shift.value, Qt.Key.Key_Alt.value, Qt.Key.Key_Meta.value,
+                   Qt.Key.Key_Control, Qt.Key.Key_Shift, Qt.Key.Key_Alt, Qt.Key.Key_Meta):
+            event.accept()
+            return
+            
+        if key in (Qt.Key.Key_Backspace.value, Qt.Key.Key_Delete.value,
+                   Qt.Key.Key_Backspace, Qt.Key.Key_Delete):
+            self.clear()
+            event.accept()
+            return
+            
+        if key in (Qt.Key.Key_Escape.value, Qt.Key.Key_Escape):
+            self.clearFocus()
+            event.accept()
+            return
+
+        key_comb = key.value if hasattr(key, 'value') else int(key)
+        modifiers = event.modifiers()
+        if modifiers & Qt.KeyboardModifier.ControlModifier:
+            key_comb |= Qt.KeyboardModifier.ControlModifier.value
+        if modifiers & Qt.KeyboardModifier.AltModifier:
+            key_comb |= Qt.KeyboardModifier.AltModifier.value
+        if modifiers & Qt.KeyboardModifier.ShiftModifier:
+            key_comb |= Qt.KeyboardModifier.ShiftModifier.value
+            
+        key_str = QKeySequence(key_comb).toString()
+        if key_str:
+            self.setText(key_str)
+            self.clearFocus()
+        event.accept()
 
 class SettingsDialog(QDialog):
     settings_changed = pyqtSignal()
 
     def __init__(self, parent=None):
         super().__init__(parent)
+        self.setObjectName("settings_dialog")
         self.setWindowTitle("Subtitle Settings")
         self.setWindowFlags(self.windowFlags() | Qt.WindowType.WindowStaysOnTopHint | Qt.WindowType.FramelessWindowHint)
-        self.setStyleSheet(config.GLOBAL_STYLE)
+        self.setStyleSheet("""
+            QDialog#settings_dialog {
+                background-color: #141414;
+                border: 1px solid #3E3E3E;
+                border-radius: 8px;
+            }
+        """ + config.GLOBAL_STYLE)
         self.old_pos = None
         self.init_ui()
 
@@ -30,26 +81,26 @@ class SettingsDialog(QDialog):
 
     def init_ui(self):
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(15, 15, 15, 15)
-        layout.setSpacing(10)
+        layout.setContentsMargins(18, 18, 18, 18)
+        layout.setSpacing(12)
         # Auto-size dialog to fit contents
         layout.setSizeConstraint(QVBoxLayout.SizeConstraint.SetFixedSize)
         
         title = QLabel("Settings")
-        title.setStyleSheet("font-size: 16px; font-weight: bold; color: #FAD02C; margin-bottom: 10px;")
+        title.setStyleSheet("font-size: 16px; font-weight: bold; color: #FAD02C; margin-bottom: 5px;")
         layout.addWidget(title)
         
         # Shortcuts
         group_shortcut = QGroupBox("Shortcuts")
         form_shortcut = QFormLayout(group_shortcut)
         
-        self.input_shortcut_capture = QLineEdit(config.SHORTCUT_CAPTURE)
+        self.input_shortcut_capture = ShortcutRecorderLineEdit(config.SHORTCUT_CAPTURE)
         form_shortcut.addRow("Capture & Translate:", self.input_shortcut_capture)
         
-        self.input_shortcut_deep_translate = QLineEdit(config.SHORTCUT_DEEP_TRANSLATE)
+        self.input_shortcut_deep_translate = ShortcutRecorderLineEdit(config.SHORTCUT_DEEP_TRANSLATE)
         form_shortcut.addRow("Deep Translate (Google):", self.input_shortcut_deep_translate)
         
-        self.input_shortcut_lock = QLineEdit(config.SHORTCUT_LOCK_OVERLAY)
+        self.input_shortcut_lock = ShortcutRecorderLineEdit(config.SHORTCUT_LOCK_OVERLAY)
         form_shortcut.addRow("Lock Overlay:", self.input_shortcut_lock)
         
         layout.addWidget(group_shortcut)
@@ -73,7 +124,6 @@ class SettingsDialog(QDialog):
         form_ui.addRow("Font Size (px):", self.input_font_size)
         
         self.combo_font = QFontComboBox()
-        self.combo_font.setStyleSheet("background-color: #262626; color: white;")
         self.combo_font.setCurrentText(getattr(config, "FONT_FAMILY", "Consolas"))
         form_ui.addRow("Font Family:", self.combo_font)
         
@@ -107,11 +157,12 @@ class SettingsDialog(QDialog):
         btn_layout.addStretch()
         
         btn_cancel = QPushButton("Cancel")
+        btn_cancel.setFixedHeight(28)
         btn_cancel.clicked.connect(self.reject)
         btn_layout.addWidget(btn_cancel)
         
-        btn_save = QPushButton("Save & Apply")
-        btn_save.setProperty("class", "accent")
+        btn_save = QPushButton("Save")
+        btn_save.setFixedHeight(28)
         btn_save.clicked.connect(self.save_settings)
         btn_layout.addWidget(btn_save)
         

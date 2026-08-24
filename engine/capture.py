@@ -88,15 +88,7 @@ class CaptureThread(QThread):
         self.progress_update.emit(20, "Capturing screen...")
         try:
             if self.camera:
-                # Flush BetterCam buffer
-                latest_valid = None
-                while True:
-                    temp = self.grab_screen_bettercam()
-                    if temp is None:
-                        break
-                    latest_valid = temp
-                
-                img = latest_valid
+                img = self.grab_screen_bettercam()
                 if img is None and self.mss_sct:
                     img = self.grab_screen_mss()
             elif self.mss_sct:
@@ -105,22 +97,14 @@ class CaptureThread(QThread):
                 self.error_occurred.emit("No screen capture method available.")
                 return
             self.last_img = img
-            
-            # Save to disk for debugging
-            if img is not None:
-                import cv2
-                cv2.imwrite("latest_capture.jpg", img)
-                
         except Exception as e:
             print(f"[Capture] Error: {e}")
             self.error_occurred.emit(f"Capture error: {e}")
             return
 
         if img is not None:
-            print(f"[Capture] Success: {img.shape}")
             self.progress_update.emit(50, "Running OCR...")
             
-            # Always OCR since it's manual
             self.ocr_engine.last_hash = "" 
             text = self.ocr_engine.process_image(img)
             

@@ -86,17 +86,24 @@ class TranslationEngine:
             print(f"[Translator] Failed to setup Argos Translate: {e}")
 
     def translate_local(self, text: str) -> str:
-        """
-        Translates text synchronously using the local Argos model.
-        """
+        if not text or not text.strip():
+            return ""
+
+        if not hasattr(self, '_local_cache'):
+            self._local_cache = {}
+
+        clean_key = text.strip()
+        if clean_key in self._local_cache:
+            return self._local_cache[clean_key]
+
         try:
-            if not text or not text.strip():
-                return ""
-            
             if hasattr(self, 'argos_translation') and self.argos_translation:
-                translated = self.argos_translation.translate(text)
+                translated = self.argos_translation.translate(clean_key)
                 if translated:
                     translated = self.normalize_thai_pronouns(translated)
+                    if len(self._local_cache) > 300:
+                        self._local_cache.pop(next(iter(self._local_cache)))
+                    self._local_cache[clean_key] = translated
                     self.last_valid_translation = translated
                     return translated
             else:
@@ -109,17 +116,24 @@ class TranslationEngine:
         return self.last_valid_translation
         
     def translate_google(self, text: str) -> str:
-        """
-        Deep translates text using Google Translator (Online).
-        """
-        try:
-            if not text or not text.strip():
-                return ""
+        if not text or not text.strip():
+            return ""
+
+        if not hasattr(self, '_google_cache'):
+            self._google_cache = {}
+
+        clean_key = text.strip()
+        if clean_key in self._google_cache:
+            return self._google_cache[clean_key]
                 
+        try:
             translator = GoogleTranslator(source=self.source, target=self.target)
-            translated = translator.translate(text)
+            translated = translator.translate(clean_key)
             if translated:
                 translated = self.normalize_thai_pronouns(translated)
+                if len(self._google_cache) > 300:
+                    self._google_cache.pop(next(iter(self._google_cache)))
+                self._google_cache[clean_key] = translated
                 self.last_valid_translation = translated
                 return translated
         except Exception as e:
