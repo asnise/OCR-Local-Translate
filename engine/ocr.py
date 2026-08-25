@@ -1,7 +1,6 @@
 import hashlib
 import re
 import cv2
-import wordninja
 from rapidocr_onnxruntime import RapidOCR
 
 class OCREngine:
@@ -50,14 +49,6 @@ class OCREngine:
             
         # 3. Fast Post-process Text Filters
         extracted_text = re.sub(r'([a-z])([A-Z])', r'\1 \2', extracted_text)
-        
-        def split_glued(match):
-            word = match.group(0)
-            if len(word) > 8:
-                return " ".join(wordninja.split(word))
-            return word
-            
-        extracted_text = re.sub(r'[a-zA-Z]+', split_glued, extracted_text)
         extracted_text = extracted_text.replace(',', ', ')
         extracted_text = re.sub(r' +', ' ', extracted_text).strip()
             

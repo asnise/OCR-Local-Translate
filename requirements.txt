@@ -6,4 +6,3 @@ mss
 bettercam
 opencv-python
 argostranslate
-wordninja

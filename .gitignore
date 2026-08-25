@@ -216,3 +216,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+installer.iss
+dist_installer/OCR_Local_Translate_Setup.exe
+build_exe.bat

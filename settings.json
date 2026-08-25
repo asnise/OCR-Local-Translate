@@ -11,9 +11,9 @@
     "WINDOW_OPACITY": 100,
     "DEFAULT_ROI": [
         681,
-        778,
+        781,
         544,
-        89
+        86
     ],
     "OVERLAY_FONT_SIZE": 14,
     "FONT_FAMILY": "TH Sarabun New",
