@@ -1,8 +1,9 @@
+PyQt6
 rapidocr-onnxruntime
 deep-translator
 keyboard
 mss
 bettercam
-opencv-python-headless
+opencv-python
 argostranslate
 wordninja
